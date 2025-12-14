@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <link rel="website icon" type="image/png" href="../images/taiga_logo.png"/>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="../js/products.js"></script>
   <title>Taiga | Products</title>
   <link rel="stylesheet" href="../css/products.css">
 </head>
@@ -12,8 +10,8 @@
 <body>
 
 <header>
-   <div class="brand">
-    <img src="../images/taiga_transparent.png">
+  <div class="brand">
+    <img src="../images/taiga_transparent.png" alt="Taiga logo">
     <div class="logo">Taiga</div>
   </div>
   
@@ -52,6 +50,7 @@
       <option>Sports & Outdoors</option>
       <option>Toys & Games</option>
     </select>
+
     <label>Sort by Price</label>
     <select id="price-sort">
       <option>None</option>
@@ -59,22 +58,21 @@
       <option>High to Low</option>
     </select>
 
-    <label>Max Price</label>
     <label>Max Price: $<span id="price-value">250</span></label>
     <input type="range" id="price-range" min="0" max="250" value="250">
-
   </section>
   
- <!-- dynamic rendering-->
   <div id="product-list"></div> 
-
   <div id="pagination"></div>
 
 </main>
 
-
 <footer>
   <p>&copy; 2025 Taiga</p>
 </footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/products.js"></script>
+
 </body>
 </html>

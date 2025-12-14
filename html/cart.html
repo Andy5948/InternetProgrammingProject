@@ -11,7 +11,7 @@
 
 <header>
   <div class="brand">
-    <img src="../images/taiga_transparent.png">
+    <img src="../images/taiga_transparent.png" alt="Taiga logo">
     <div class="logo">Taiga</div>
   </div>
 
@@ -31,29 +31,11 @@
   <section>
     <h1>Your Shopping Cart</h1>
 
-    <table>
-      <tr>
-        <th>Product</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Remove</th>
-      </tr>
+    <div id="cart-items"></div>
 
-      <tr>
-        <td>Product Name</td>
-        <td>$99.99</td>
-        <td>
-          <input type="number" value="1" min="1">
-        </td>
-        <td>
-          <button>Remove</button>
-        </td>
-      </tr>
-    </table>
-
-    <p>Subtotal: $99.99</p>
-    <p>Tax: $13.00</p>
-    <p><strong>Total: $112.99</strong></p>
+    <p>Subtotal: $<span id="subtotal">0.00</span></p>
+    <p>Tax: $<span id="tax">0.00</span></p>
+    <p><strong>Total: $<span id="total">0.00</span></strong></p>
 
     <a href="products.html">Continue Shopping</a>
     <br><br>
@@ -66,5 +48,7 @@
   <p>&copy; 2025 Taiga</p>
 </footer>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../js/cart.js"></script>
 </body>
 </html>
