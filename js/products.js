@@ -3,16 +3,13 @@ $(document).ready(function () {
   let products = [];
   let page = 1;
   const perPage = 25;
-  const categoryImages = {}; // category -> image
+  const categoryImages = {}; 
 
   $.getJSON("../data/products.json", function (data) {
     products = data;
-
-    // Assign a unique placeholder image per category
     const usedPicsum = {};
     products.forEach(p => {
       if (!categoryImages[p.category]) {
-        // create a random placeholder image with a consistent seed per category
         const seed = encodeURIComponent(p.category);
         categoryImages[p.category] = `https://picsum.photos/seed/${seed}/200/300`;
       }
