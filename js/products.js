@@ -3,9 +3,21 @@ $(document).ready(function () {
   let products = [];
   let page = 1;
   const perPage = 25;
+  const categoryImages = {}; // category -> image
 
   $.getJSON("../data/products.json", function (data) {
     products = data;
+
+    // Assign a unique placeholder image per category
+    const usedPicsum = {};
+    products.forEach(p => {
+      if (!categoryImages[p.category]) {
+        // create a random placeholder image with a consistent seed per category
+        const seed = encodeURIComponent(p.category);
+        categoryImages[p.category] = `https://picsum.photos/seed/${seed}/200/300`;
+      }
+    });
+
     render();
   });
 
@@ -39,9 +51,11 @@ $(document).ready(function () {
     const end = start + perPage;
 
     filtered.slice(start, end).forEach(p => {
+      const catImage = categoryImages[p.category];
+
       $("#product-list").append(`
         <div class="product-card">
-          <img src="${p.image}" alt="${p.name}" />
+          <img src="${catImage}" alt="${p.name}" />
           <h3>${p.name}</h3>
           <p>${p.category}</p>
           <p>$${p.price.toFixed(2)}</p>
