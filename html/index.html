@@ -11,22 +11,37 @@
 <body>
 
 <header>
-  <img src="../images/taiga_transparent.png">
-  <div class="logo">Taiga</div>
+  <div class="header-left">
+    <a href="index.html" class="logo">
+      <img src="../images/taiga_transparent.png" alt="Taiga Logo">
+      <span>Taiga</span>
+    </a>
+  </div>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="about.html">About</a>
-    <a href="cart.html">Cart</a>
-    <a href="login.html">Account</a>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
   </nav>
 
-  <input type="search" placeholder="Search products">
+  <div class="header-search">
+    <input type="search" placeholder="Search products..." id="search-input">
+    <button id="search-btn">🔍</button>
+  </div>
+
+  <div class="header-right">
+    <a href="cart.html" class="cart-icon">
+      🛒 <span id="cart-count">0</span>
+    </a>
+    <a href="login.html" class="account-icon">👤</a>
+  </div>
 </header>
 
+
 <main>
-  <!-- Hero Section (Slider) -->
   <section class="hero-slider">
   <div class="slides"></div>
 
@@ -45,6 +60,7 @@
   </ul>
 </div>
 
+
   <section class="featured-products">
   <h2>Featured Products</h2>
   <ul id="featured-list"></ul>
@@ -53,7 +69,37 @@
 </main>
 
 <footer>
-  <p>&copy; 2025 Taiga</p>
+  <div class="footer-categories">
+    <h4>Shop by Category</h4>
+    <ul>
+      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
+      <li><a href="products.html?category=Clothing">Clothing</a></li>
+      <li><a href="products.html?category=Sports%20%26%20Outdoors">Sports & Outdoors</a></li>
+      <li><a href="products.html">All</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-contact">
+    <h4>Contact Us</h4>
+    <p>Email: support.taiga@gmail.com</p>
+    <p>Phone: +1 (555) 123-4567</p>
+  </div>
+
+  <div class="footer-newsletter">
+    <h4>Subscribe to our Newsletter</h4>
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+
+  <div class="footer-social">
+    <h4>Follow Us</h4>
+    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png"></a>
+    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png"></a>
+    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png"></a>
+  </div>
+
+  <p class="footer-copy">&copy; 2025 Taiga</p>
 </footer>
 </body>
 </html>

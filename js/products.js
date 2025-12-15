@@ -5,9 +5,31 @@ $(document).ready(function () {
   const perPage = 25;
   const categoryImages = {}; 
 
+  /* ======= CART FUNCTIONS ======= */
+  const $cartCount = $("#cart-count");
+
+  function getCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  }
+
+  function updateCartCount() {
+    $cartCount.text(getCart().length);
+  }
+
+  function addToCart(product) {
+    const cart = getCart();
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(`${product.name} added to cart!`);
+  }
+
+  // Update cart on page load
+  updateCartCount();
+
+  /* ======= LOAD PRODUCTS ======= */
   $.getJSON("../data/products.json", function (data) {
     products = data;
-    const usedPicsum = {};
     products.forEach(p => {
       if (!categoryImages[p.category]) {
         const seed = encodeURIComponent(p.category);
@@ -18,6 +40,7 @@ $(document).ready(function () {
     render();
   });
 
+  /* ======= FILTERS ======= */
   $("#category-filter, #price-sort").on("change", function () {
     page = 1;
     render();
@@ -29,6 +52,7 @@ $(document).ready(function () {
     render();
   });
 
+  /* ======= RENDER PRODUCTS ======= */
   function render() {
     const category = $("#category-filter").val();
     const maxPrice = parseFloat($("#price-range").val());
@@ -50,20 +74,34 @@ $(document).ready(function () {
     filtered.slice(start, end).forEach(p => {
       const catImage = categoryImages[p.category];
 
-      $("#product-list").append(`
+      const $card = $(`
         <div class="product-card">
           <img src="${catImage}" alt="${p.name}" />
           <h3>${p.name}</h3>
           <p>${p.category}</p>
           <p>$${p.price.toFixed(2)}</p>
           <a href="product.html?id=${p.id}">View Product</a>
+          <button class="add-to-cart">Add to Cart</button>
         </div>
       `);
+
+      // Add to cart button functionality
+      $card.find(".add-to-cart").on("click", () => {
+        addToCart(p);
+      });
+
+      // Optional: clicking image or title navigates to product page
+      $card.find("img, h3").on("click", () => {
+        location.href = `product.html?id=${p.id}`;
+      });
+
+      $("#product-list").append($card);
     });
 
     renderPagination(filtered.length);
   }
 
+  /* ======= PAGINATION ======= */
   function renderPagination(totalItems) {
     $("#pagination").empty();
     const totalPages = Math.ceil(totalItems / perPage);

@@ -3,15 +3,28 @@ $(document).ready(function () {
   let params = new URLSearchParams(window.location.search);
   let productId = params.get("id");
   let currentProduct = null;
+  const $cartCount = $("#cart-count"); // Cart badge
 
+  /* ======= LOAD CART ======= */
+  function loadCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    if ($cartCount.length) $cartCount.text(loadCart().reduce((sum, item) => sum + item.qty, 0));
+  }
+
+  // Update badge on page load
+  updateCartCount();
+
+  /* ======= LOAD PRODUCT ======= */
   $.getJSON("../data/products.json", function (products) {
-
-    for (let i = 0; i < products.length; i++) {
-      if (products[i].id == productId) {
-        currentProduct = products[i];
-        break;
-      }
-    }
+    currentProduct = products.find(p => p.id == productId);
 
     if (!currentProduct) {
       $("#product-name").text("Product not found");
@@ -26,20 +39,17 @@ $(document).ready(function () {
     $("#product-description").text(currentProduct.description || "No description available.");
   });
 
+  /* ======= ADD TO CART ======= */
   $("#add-to-cart").on("click", function () {
-    let qty = parseInt($("#quantity").val());
+    let qty = parseInt($("#quantity").val()) || 1;
+    if (!currentProduct) return;
+
     let cart = loadCart();
-    let found = false;
+    let found = cart.find(item => item.id == currentProduct.id);
 
-    for (let i = 0; i < cart.length; i++) {
-      if (cart[i].id == currentProduct.id) {
-        cart[i].qty += qty;
-        found = true;
-        break;
-      }
-    }
-
-    if (!found) {
+    if (found) {
+      found.qty += qty;
+    } else {
       cart.push({
         id: currentProduct.id,
         name: currentProduct.name,
@@ -49,25 +59,7 @@ $(document).ready(function () {
     }
 
     saveCart(cart);
-    alert("Added to cart!");
+    alert(`${qty} x ${currentProduct.name} added to cart!`);
   });
-
-  function loadCart() {
-    let cookies = document.cookie.split("; ");
-
-    for (let i = 0; i < cookies.length; i++) {
-      if (cookies[i].startsWith("cart=")) {
-        return JSON.parse(decodeURIComponent(cookies[i].split("=")[1]));
-      }
-    }
-
-    return [];
-  }
-
-  function saveCart(cart) {
-    document.cookie =
-      "cart=" + encodeURIComponent(JSON.stringify(cart)) +
-      "; path=/";
-  }
 
 });
