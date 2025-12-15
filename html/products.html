@@ -5,6 +5,9 @@
   <link rel="website icon" type="image/png" href="../images/taiga_logo.png"/>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="../js/products.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
   <title>Taiga | Products</title>
   <link rel="stylesheet" href="../css/products.css">
 </head>
@@ -24,93 +27,98 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="products.html">Products</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 
   <div class="header-search">
     <input type="search" placeholder="Search products..." id="search-input">
     <button id="search-btn">🔍</button>
+    <div id="search-dropdown"></div>
   </div>
 
   <div class="header-right">
     <a href="cart.html" class="cart-icon">
       🛒 <span id="cart-count">0</span>
     </a>
-    <a href="login.html" class="account-icon">👤</a>
+    <a href="login.html" class="account-icon" id="account-link">👤</a>
   </div>
 </header>
 
 <main>
+  <section class="products-container">
+    
+    <aside class="filters-sidebar">
+      <h2>Filters</h2>
 
-  <section>
-    <h1>All Products</h1>
-    <p>Browse products by category or price.</p>
+      <label for="category-filter">Category</label>
+      <select id="category-filter">
+        <option>All Categories</option>
+        <option>Automotive</option>
+        <option>Beauty & Personal Care</option>
+        <option>Clothing</option>
+        <option>Electronics</option>
+        <option>Garden & Outdoors</option>
+        <option>Home & Kitchen</option>
+        <option>Office Supplies</option>
+        <option>Pet Supplies</option>
+        <option>Sports & Outdoors</option>
+        <option>Toys & Games</option>
+      </select>
+
+      <label for="price-sort">Sort by Price</label>
+      <select id="price-sort">
+        <option>None</option>
+        <option>Low to High</option>
+        <option>High to Low</option>
+      </select>
+
+      <label for="price-range">Max Price: $<span id="price-value">250</span></label>
+      <input type="range" id="price-range" min="0" max="250" value="250">
+    </aside>
+
+    <section class="products-list-section">
+      <div id="product-list"></div>
+      <div id="pagination"></div>
+    </section>
+
   </section>
-
-  <section>
-    <h2>Filters</h2>
-
-    <label>Category</label>
-    <select id="category-filter">
-      <option>All Categories</option>
-      <option>Automotive</option>
-      <option>Beauty & Personal Care</option>
-      <option>Clothing</option>
-      <option>Electronics</option>
-      <option>Garden & Outdoors</option>
-      <option>Home & Kitchen</option>
-      <option>Office Supplies</option>
-      <option>Pet Supplies</option>
-      <option>Sports & Outdoors</option>
-      <option>Toys & Games</option>
-    </select>
-
-    <label>Sort by Price</label>
-    <select id="price-sort">
-      <option>None</option>
-      <option>Low to High</option>
-      <option>High to Low</option>
-    </select>
-
-    <label>Max Price: $<span id="price-value">250</span></label>
-    <input type="range" id="price-range" min="0" max="250" value="250">
-  </section>
-  
-  <div id="product-list"></div> 
-  <div id="pagination"></div>
-
 </main>
 
+
 <footer>
-  <div class="footer-categories">
+  <div class="footer-section footer-categories">
     <h4>Shop by Category</h4>
     <ul>
-      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Automotive">Automotive</a></li>
       <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
       <li><a href="products.html?category=Clothing">Clothing</a></li>
+      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Garden%20%26%20Outdoors">Garden & Outdoors</a></li>
+      <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
+      <li><a href="products.html?category=Office%20Supplies">Office Supplies</a></li>
+      <li><a href="products.html?category=Pet%20Supplies">Pet Supplies</a></li>
       <li><a href="products.html?category=Sports%20%26%20Outdoors">Sports & Outdoors</a></li>
-      <li><a href="products.html">All</a></li>
+      <li><a href="products.html?category=Toys%20%26%20Games">Toys & Games</a></li>
     </ul>
   </div>
 
-  <div class="footer-contact">
+  <div class="footer-section footer-contact">
     <h4>Contact Us</h4>
     <p>Email: support.taiga@gmail.com</p>
     <p>Phone: +1 (555) 123-4567</p>
   </div>
 
-  <div class="footer-newsletter">
+  <div class="footer-section footer-newsletter">
     <h4>Subscribe to our Newsletter</h4>
     <input type="email" placeholder="Your email address">
     <button>Subscribe</button>
   </div>
 
-  <div class="footer-social">
+  <div class="footer-section footer-social">
     <h4>Follow Us</h4>
-    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png"></a>
-    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png"></a>
-    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png"></a>
+    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png" alt="Facebook"></a>
+    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png" alt = "X"></a> 
+    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png" alt = "Instagram"></a>
   </div>
 
   <p class="footer-copy">&copy; 2025 Taiga</p>

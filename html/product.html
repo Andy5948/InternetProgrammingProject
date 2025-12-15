@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <link rel="website icon" type="image/png" href="../images/taiga_logo.png"/>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="../js/product.js"></script>
+  <script src="../js/product.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
   <title>Taiga | Product Details</title>
   <link rel="stylesheet" href="../css/product.css">
 </head>
@@ -24,114 +27,107 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="products.html">Products</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 
   <div class="header-search">
     <input type="search" placeholder="Search products..." id="search-input">
     <button id="search-btn">🔍</button>
+    <div id="search-dropdown"></div>
   </div>
 
   <div class="header-right">
     <a href="cart.html" class="cart-icon">
       🛒 <span id="cart-count">0</span>
     </a>
-    <a href="login.html" class="account-icon">👤</a>
+   <a href="login.html" class="account-icon" id="account-link">👤</a>
   </div>
 </header>
 
+
 <main>
 
-  <!-- PRODUCT INFO -->
   <section>
-    <h1 id="product-name">Product Name</h1>
-    <p><strong>Category:</strong> <span id="product-category">Electronics</span></p>
-    <p><strong>SKU:</strong> <span id="product-sku">SKU-12345</span></p>
-    <p><strong>Price:</strong> $<span id="product-price">99.99</span></p>
-    <p><strong>Availability:</strong> <span id="product-availability">In Stock</span></p>
+    <img id="product-image" src="" alt="Product Image" style="width:100%; max-width:350px; border-radius:12px; margin-bottom:20px;">
+
+    <h1 id="product-name"></h1>
+
+    <p><strong>Category:</strong> <span id="product-category"></span></p>
+    <p><strong>SKU:</strong> <span id="product-sku"></span></p>
+    <p><strong>Price:</strong> $<span id="product-price"></span></p>
+    <p><strong>Availability:</strong> <span id="product-availability"></span></p>
   </section>
 
-  <!-- DESCRIPTION -->
   <section>
     <h2>Description</h2>
-    <p id="product-description">
-      This is a detailed description of the product. It explains what the
-      product does and why it is useful.
-    </p>
+    <p id="product-description"></p>
   </section>
 
-  <!-- PURCHASE -->
   <section>
     <h2>Purchase</h2>
 
-    <label for="quantity">Quantity</label>
-    <input type="number" id="quantity" value="1" min="1">
+    <label for="quantity">Quantity</label><br>
+    <input type="number" id="quantity" value="1" min="1"><br><br>
 
     <button id="add-to-cart">Add to Cart</button>
   </section>
 
-  <!-- REVIEWS (MOCK) -->
   <section>
     <h2>Customer Reviews</h2>
-
-    <article>
-      <strong>User Name</strong>
-      <p>★★★★☆</p>
-      <p>Very good product.</p>
-    </article>
-
-    <article>
-      <strong>User Name</strong>
-      <p>★★★☆☆</p>
-      <p>Good, but could be better.</p>
-    </article>
+    <div id="reviews"></div>
   </section>
 
-  <!-- RELATED PRODUCTS (MOCK) -->
   <section>
     <h2>Related Products</h2>
-    <ul>
-      <li>Related Product 1</li>
-      <li>Related Product 2</li>
-      <li>Related Product 3</li>
-    </ul>
+    <div id="related-products" style="
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    "></div>
   </section>
+
 
 </main>
 
 <footer>
-  <div class="footer-categories">
+  <div class="footer-section footer-categories">
     <h4>Shop by Category</h4>
     <ul>
-      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Automotive">Automotive</a></li>
       <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
       <li><a href="products.html?category=Clothing">Clothing</a></li>
+      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Garden%20%26%20Outdoors">Garden & Outdoors</a></li>
+      <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
+      <li><a href="products.html?category=Office%20Supplies">Office Supplies</a></li>
+      <li><a href="products.html?category=Pet%20Supplies">Pet Supplies</a></li>
       <li><a href="products.html?category=Sports%20%26%20Outdoors">Sports & Outdoors</a></li>
-      <li><a href="products.html">All</a></li>
+      <li><a href="products.html?category=Toys%20%26%20Games">Toys & Games</a></li>
     </ul>
   </div>
 
-  <div class="footer-contact">
+  <div class="footer-section footer-contact">
     <h4>Contact Us</h4>
     <p>Email: support.taiga@gmail.com</p>
     <p>Phone: +1 (555) 123-4567</p>
   </div>
 
-  <div class="footer-newsletter">
+  <div class="footer-section footer-newsletter">
     <h4>Subscribe to our Newsletter</h4>
     <input type="email" placeholder="Your email address">
     <button>Subscribe</button>
   </div>
 
-  <div class="footer-social">
+  <div class="footer-section footer-social">
     <h4>Follow Us</h4>
-    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png"></a>
-    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png"></a>
-    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png"></a>
+    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png" alt="Facebook"></a>
+    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png" alt = "X"></a> 
+    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png" alt = "Instagram"></a>
   </div>
 
   <p class="footer-copy">&copy; 2025 Taiga</p>
 </footer>
+
 </body>
 </html>

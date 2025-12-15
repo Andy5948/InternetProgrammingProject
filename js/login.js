@@ -19,7 +19,7 @@ $(document).ready(function () {
       return;
     }
 
-    // Check credentials
+    // Check credentials 
     if (email === savedUser.email && password === savedUser.password) {
 
       // Save auth token

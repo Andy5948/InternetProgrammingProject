@@ -5,45 +5,110 @@
   <link rel="website icon" type="image/png" href="../images/taiga_logo.png"/>
   <title>Taiga | Order Confirmation</title>
   <link rel="stylesheet" href="../css/confirmation.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../js/confirmation.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
 </head>
 
 <body>
 
 <header>
-  <img src="../images/taiga_transparent.png">
-  <div class="logo">Taiga</div>
+  <div class="header-left">
+    <a href="index.html" class="logo">
+      <img src="../images/taiga_transparent.png" alt="Taiga Logo">
+      <span>Taiga</span>
+    </a>
+  </div>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="products.html">Products</a>
-    <a href="about.html">About</a>
-    <a href="cart.html">Cart</a>
-    <a href="login.html">Account</a>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
   </nav>
 
-  <input type="search" placeholder="Search products">
+  <div class="header-search">
+    <input type="search" placeholder="Search products..." id="search-input">
+    <button id="search-btn">🔍</button>
+  </div>
+
+  <div class="header-right">
+    <a href="cart.html" class="cart-icon">
+      🛒 <span id="cart-count">0</span>
+    </a>
+    <a href="login.html" class="account-icon">👤</a>
+  </div>
 </header>
 
 <main>
-
-  <section>
+  <section id="confirmation-message">
     <h1>Order Confirmed</h1>
     <p>Thank you for your purchase!</p>
-    <p><strong>Order Number:</strong> 123456</p>
+    <p id="order-number"><strong>Order Number:</strong> 123456</p>
   </section>
 
-  <section>
+  <section id="order-summary">
     <h2>Order Details</h2>
-    <p>Product Name x1</p>
-    <p>Total Paid: $112.99</p>
+
+    <table id="summary-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+
+    <p id="summary-subtotal"></p>
+    <p id="summary-tax"></p>
+    <p id="summary-total"></p>
   </section>
 
-  <a href="index.html">Return to Home</a>
-
+  <a href="index.html" class="cart-btn">Return to Home</a>
 </main>
 
 <footer>
-  <p>&copy; 2025 Taiga</p>
+  <div class="footer-section footer-categories">
+    <h4>Shop by Category</h4>
+    <ul>
+      <li><a href="products.html?category=Automotive">Automotive</a></li>
+      <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
+      <li><a href="products.html?category=Clothing">Clothing</a></li>
+      <li><a href="products.html?category=Electronics">Electronics</a></li>
+      <li><a href="products.html?category=Garden%20%26%20Outdoors">Garden & Outdoors</a></li>
+      <li><a href="products.html?category=Office%20Supplies">Office Supplies</a></li>
+      <li><a href="products.html?category=Pet%20Supplies">Pet Supplies</a></li>
+      <li><a href="products.html?category=Sports%20%26%20Outdoors">Sports & Outdoors</a></li>
+      <li><a href="products.html?category=Toys%20%26%20Games">Toys & Games</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-section footer-contact">
+    <h4>Contact Us</h4>
+    <p>Email: support.taiga@gmail.com</p>
+    <p>Phone: +1 (555) 123-4567</p>
+  </div>
+
+  <div class="footer-section footer-newsletter">
+    <h4>Subscribe to our Newsletter</h4>
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+
+  <div class="footer-section footer-social">
+    <h4>Follow Us</h4>
+    <a href="#" aria-label="Facebook"><img src="../images/facebook_transparent.png" alt="Facebook"></a>
+    <a href="#" aria-label="Twitter"><img src="../images/x_transparent.png" alt = "X"></a> 
+    <a href="#" aria-label="Instagram"><img src="../images/instagram_transparent.png" alt = "Instagram"></a>
+  </div>
+
+  <p class="footer-copy">&copy; 2025 Taiga</p>
 </footer>
 
 </body>
