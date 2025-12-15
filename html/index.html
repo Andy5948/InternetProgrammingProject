@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="website icon" type="image/png" href="../images/taiga_logo.png"/>
+  <script src="../js/index.js"></script>
   <title>Taiga | Home</title>
   <link href="../css/index.css" type="text/css" rel="stylesheet">
 </head>
@@ -25,26 +26,34 @@
 </header>
 
 <main>
-  <section>
-    <h1>Welcome to Taiga</h1>
-    <p>Your marketplace for everyday essentials.</p>
-  </section>
+  <!-- Hero Section (Slider) -->
+  <section class="hero-slider">
+  <div class="slides"></div>
 
-  <section>
-    <h2>Shop by Category</h2>
-    <ul>
-      <li>Electronics</li>
-      <li>Home & Kitchen</li>
-      <li>Clothing</li>
-      <li>Sports & Outdoors</li>
-    </ul>
-  </section>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</section>
+
+  <div class="categories">
+  <h2>Shop by Category</h2>
+  <ul>
+    <li><a href="products.html?category=Electronics">Electronics</a></li>
+    <li><a href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a></li>
+    <li><a href="products.html?category=Clothing">Clothing</a></li>
+    <li><a href="products.html?category=Sports%20%26%20Outdoors">Sports & Outdoors</a></li>
+    <li><a href="products.html">All</a></li>
+  </ul>
+</div>
+
+  <section class="featured-products">
+  <h2>Featured Products</h2>
+  <ul id="featured-list"></ul>
+</section>
+
 </main>
-
 
 <footer>
   <p>&copy; 2025 Taiga</p>
 </footer>
-
 </body>
 </html>
